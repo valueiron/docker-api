@@ -1,4 +1,11 @@
 services:
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+
   docker-api:
     build:
       context: .
@@ -15,6 +22,10 @@ services:
     user: "0:0"
     environment:
       - PORT=8080
+      - REDIS_ADDR=redis:6379
+      - AGENT_SERVER_URL=${AGENT_SERVER_URL:-}
+    depends_on:
+      - redis
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "/docker-api", "--healthcheck"]
@@ -36,3 +47,6 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+volumes:
+  redis-data:
