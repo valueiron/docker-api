@@ -16,7 +16,7 @@ import (
 	"github.com/docker/docker/pkg/stdcopy"
 )
 
-const trivyImage = "aquasec/trivy:latest"
+const trivyImage = "aquasec/trivy:canary"
 
 var (
 	trivyMu      sync.Mutex
